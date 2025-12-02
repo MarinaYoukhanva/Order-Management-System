@@ -2,9 +2,9 @@ package org.example.persistence.dao.impl;
 
 import org.example.persistence.dao.OrderDao;
 import org.example.persistence.entity.Order;
-import org.example.util.HibernateUtil;
 import org.hibernate.Session;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
@@ -31,6 +31,16 @@ public class OrderDaoImpl implements OrderDao {
     public List<Order> findAllByCustomerId(Long customerId, Session session) {
         return session.createQuery("from Order o where o.customer.id = :customerId", Order.class)
                 .setParameter("customerId", customerId)
+                .list();
+    }
+
+    @Override
+    public List<Order> findAllByDateRange(LocalDateTime start, LocalDateTime end, Session session) {
+        return session.createQuery(
+                        "SELECT o FROM Order o WHERE o.orderDate >= :start AND o.orderDate < :end",
+                        Order.class)
+                .setParameter("start", start)
+                .setParameter("end", end)
                 .list();
     }
 

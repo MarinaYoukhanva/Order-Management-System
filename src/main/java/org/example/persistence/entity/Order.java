@@ -2,6 +2,7 @@ package org.example.persistence.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
+import lombok.experimental.FieldDefaults;
 import org.example.persistence.entity.enums.OrderStatus;
 
 import java.time.LocalDateTime;
@@ -15,22 +16,25 @@ import java.util.List;
 @Getter
 @Setter
 @ToString
+@FieldDefaults(level = AccessLevel.PRIVATE)
 public class Order {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    Long id;
 
-    private LocalDateTime orderDate;
+    LocalDateTime orderDate;
+
+    Double totalPrice;
 
     @Enumerated(EnumType.STRING)
-    private OrderStatus status;
+    OrderStatus status;
 
     @ManyToOne
     @JoinColumn(name = "customer_id")
-    private Customer customer;
+    Customer customer;
 
-    @OneToMany (mappedBy = "order")
+    @OneToMany(mappedBy = "order")
     @ToString.Exclude
-    private List<OrderItem> orderItems;
+    List<OrderItem> orderItems;
 }
 

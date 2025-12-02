@@ -5,6 +5,9 @@
         <class>org.example.persistence.entity.OrderItem</class>
         <class>org.example.persistence.entity.Order</class>
         <class>org.example.persistence.entity.Product</class>
+        <class>org.example.persistence.entity.ProductCategory</class>
+        <class>org.example.persistence.entity.ProductWarehouse</class>
+        <class>org.example.persistence.entity.Warehouse</class>
 
         <properties>
             <property name="jakarta.persistence.jdbc.driver" value="org.postgresql.Driver"/>
