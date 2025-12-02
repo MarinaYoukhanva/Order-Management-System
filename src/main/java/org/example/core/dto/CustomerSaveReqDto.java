@@ -1,5 +1,7 @@
 package org.example.core.dto;
 
+import org.example.persistence.entity.Address;
+
 public record CustomerSaveReqDto(
 
         String firstname,
@@ -7,6 +9,7 @@ public record CustomerSaveReqDto(
         String username,
         String password,
         String email,
-        String phoneNumber
+        String phoneNumber,
+        Address address
 ) {
 }

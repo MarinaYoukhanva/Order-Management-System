@@ -14,14 +14,8 @@ import org.example.core.services.impl.CustomerServiceImpl;
 import org.example.core.services.impl.OrderItemServiceImpl;
 import org.example.core.services.impl.OrderServiceImpl;
 import org.example.core.services.impl.ProductServiceImpl;
-import org.example.persistence.dao.CustomerDao;
-import org.example.persistence.dao.OrderDao;
-import org.example.persistence.dao.OrderItemDao;
-import org.example.persistence.dao.ProductDao;
-import org.example.persistence.dao.impl.CustomerDaoImpl;
-import org.example.persistence.dao.impl.OrderDaoImpl;
-import org.example.persistence.dao.impl.OrderItemDaoImpl;
-import org.example.persistence.dao.impl.ProductDaoImpl;
+import org.example.persistence.dao.*;
+import org.example.persistence.dao.impl.*;
 import org.example.persistence.entity.Customer;
 import org.example.persistence.entity.Order;
 import org.example.persistence.entity.OrderItem;
@@ -45,7 +39,9 @@ public class Main {
         CustomerService customerService = new CustomerServiceImpl(customerDao, customerMapper);
         ProductService productService = new ProductServiceImpl(productDao);
         OrderItemService orderItemService = new OrderItemServiceImpl(orderItemDao);
-        OrderService orderService = new OrderServiceImpl(orderDao, customerDao, orderItemDao, productDao);
+        ProductWarehouseDao productWarehouseDao = new ProductWarehouseDaoImpl();
+        OrderService orderService = new OrderServiceImpl(orderDao, customerDao, orderItemDao, productDao,
+                productWarehouseDao);
 
 //        Product product1 = Product.builder()
 //                .name("coat1")

@@ -37,6 +37,9 @@ public class Customer {
     @Column(nullable = false, unique = true, length = 15)
     String phoneNumber;
 
+    @Embedded
+    Address address;
+
     @Column(nullable = false, updatable = false)
     LocalDateTime registerDateTime;
 }

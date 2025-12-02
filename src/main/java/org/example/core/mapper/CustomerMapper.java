@@ -17,6 +17,7 @@ public class CustomerMapper {
                 .phoneNumber(reqDto.phoneNumber())
                 .email(reqDto.email())
                 .registerDateTime(LocalDateTime.now())
+                .address(reqDto.address())
                 .build();
     }
 
